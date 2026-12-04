@@ -1,26 +1,401 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   ROCduert - PROFESSIONAL CRM DESIGN SYSTEM
+========================================= */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Main backgrounds */
+  --background: #F7F5EF;
+  --foreground: #202C40;
+
+  --content-background: #FAFAF8;
+  --card: #FFFFFF;
+
+  /* Brand colors */
+  --primary: #5478C8;
+  --primary-hover: #4166B5;
+  --primary-light: #EEF3FC;
+  --primary-soft: #E4ECFA;
+
+  /* Sidebar */
+  --sidebar: #17243A;
+  --sidebar-hover: #24344D;
+  --sidebar-active: #2C4261;
+
+  /* Surfaces */
+  --surface: #FFFFFF;
+  --surface-secondary: #F5F7FA;
+  --surface-hover: #F1F4F8;
+
+  /* Text */
+  --text-primary: #202C40;
+  --text-secondary: #687386;
+  --text-muted: #939BAB;
+  --text-light: #FFFFFF;
+
+  /* Borders */
+  --border: #E9E5DC;
+  --border-light: #F0EEE9;
+
+  /* Chart colors */
+  --chart-blue: #5478C8;
+  --chart-light-blue: #8DB7E8;
+  --chart-sky: #A9D1EF;
+  --chart-purple: #A99AE5;
+  --chart-green: #65A987;
+  --chart-orange: #D9A441;
+  --chart-red: #D97070;
+
+  /* Status colors */
+  --success: #65A987;
+  --success-bg: #EAF5EE;
+
+  --warning: #D9A441;
+  --warning-bg: #FFF5E2;
+
+  --danger: #D97070;
+  --danger-bg: #FCECEC;
+
+  --info: #5478C8;
+  --info-bg: #EEF3FC;
+
+  /* Layout */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  /* Shadows */
+  --shadow-card: 0 2px 10px rgba(32, 44, 64, 0.04);
+  --shadow-soft: 0 4px 20px rgba(32, 44, 64, 0.05);
+  --shadow-medium: 0 8px 28px rgba(32, 44, 64, 0.08);
+
+  /* Sidebar width */
+  --sidebar-width: 260px;
 }
+
+/* =========================================
+   TAILWIND THEME VARIABLES
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-sidebar: var(--sidebar);
+
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
+  margin: 0;
+  min-height: 100vh;
+
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text-primary);
+
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================
+   TYPOGRAPHY
+========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+p {
+  color: var(--text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+}
+
+/* =========================================
+   SELECTION
+========================================= */
+
+::selection {
+  background: rgba(84, 120, 200, 0.20);
+  color: #202C40;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1EFEA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D5D8;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #AEB6C3;
+}
+
+/* =========================================
+   COMMON CARD STYLE
+========================================= */
+
+.crm-card {
+  background: var(--card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* =========================================
+   BUTTON UTILITIES
+========================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  background: var(--primary);
+  color: #FFFFFF;
+
+  border: 1px solid transparent;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 4px 12px rgba(84, 120, 200, 0.18);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  background: #FFFFFF;
+  color: var(--text-primary);
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--surface-secondary);
+  border-color: #D7DCE5;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.badge-success {
+  background: var(--success-bg);
+  color: #438362;
+}
+
+.badge-warning {
+  background: var(--warning-bg);
+  color: #A77A22;
+}
+
+.badge-danger {
+  background: var(--danger-bg);
+  color: #C25757;
+}
+
+.badge-info {
+  background: var(--info-bg);
+  color: #4B6EBA;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+.crm-input {
+  width: 100%;
+  padding: 10px 13px;
+
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  color: var(--text-primary);
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.crm-input::placeholder {
+  color: var(--text-muted);
+}
+
+.crm-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(84, 120, 200, 0.10);
+}
+
+/* =========================================
+   TABLE UTILITIES
+========================================= */
+
+.crm-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+}
+
+.crm-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.crm-table th {
+  padding: 13px 16px;
+
+  background: #F8F9FB;
+  color: var(--text-secondary);
+
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.crm-table td {
+  padding: 15px 16px;
+
+  border-bottom: 1px solid var(--border-light);
+
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.crm-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.crm-table tbody tr:hover {
+  background: #FAFBFD;
+}
+
+/* =========================================
+   TRANSITIONS
+========================================= */
+
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* =========================================
+   RESPONSIVE UTILITIES
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 250px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
